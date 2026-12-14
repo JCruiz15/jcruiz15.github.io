@@ -1,9 +1,10 @@
 ---
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { tapbreakShots } from '../data/screenshots';
 import Base from '../layouts/Base.astro';
 import Diagram from './Diagram.astro';
+import { diagrams } from '../data/diagrams';
 import DeviceFrame from './DeviceFrame.astro';
 import TapBreakScreen from './TapBreakScreen.astro';
 import TagList from './TagList.astro';
@@ -27,12 +28,16 @@ const { Content } = await render(entry);
 const altPath = projectPath(otherLang(lang), altSlug);
 const back = `${homePath(lang)}#${p.kind === 'work' ? 'experience' : 'projects'}`;
 
-const shots = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>('../assets/tapbreak/*.{png,jpg,jpeg,webp}', { eager: true }),
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, m]) => m.default)
-  .slice(0, 3);
+const shots = tapbreakShots(lang);
+
+const hasMine = !!p.diagram && diagrams[p.diagram]?.full.nodes.some((n) => n.mine);
+
+const facts = [
+  { label: d.case.role, value: p.role },
+  { label: d.case.period, value: p.period },
+  { label: d.case.team, value: p.team },
+  { label: d.case.stack, value: p.stack.join(' · ') },
+].filter((f): f is { label: string; value: string } => !!f.value);
 
 const links = [
   { href: p.links.demo || (p.key === 'tapbreak' ? SITE.tapbreak.demo : ''), label: d.links.demo },
@@ -51,25 +56,18 @@ const links = [
       <p class="label">{p.label}</p>
       <h1 class="h2 cs__title">{p.title}</h1>
       <p class="lead cs__summary">{p.summary}</p>
+      {p.status && <p class="status meta"><span class="status__dot" aria-hidden="true" />{p.status}</p>}
       {p.draft && <p class="draft meta">{d.case.draft}</p>}
 
-      <dl class="facts">
-        <div>
-          <dt class="label">{d.case.role}</dt>
-          <dd>{p.role}</dd>
-        </div>
-        <div>
-          <dt class="label">{d.case.period}</dt>
-          <dd>{p.period}</dd>
-        </div>
-        <div>
-          <dt class="label">{d.case.team}</dt>
-          <dd>{p.team}</dd>
-        </div>
-        <div>
-          <dt class="label">{d.case.stack}</dt>
-          <dd>{p.stack.join(' · ')}</dd>
-        </div>
+      <dl class="facts" style={`--cols:${facts.length}`}>
+        {
+          facts.map((f) => (
+            <div>
+              <dt class="label">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
       </dl>
     </header>
 
@@ -80,7 +78,7 @@ const links = [
             {(['capture', 'games', 'stats'] as const).map((v, i) => (
               <DeviceFrame class="cs-phone">
                 {shots[i] ? (
-                  <Image src={shots[i]} alt="" widths={[260, 520]} sizes="260px" formats={['avif', 'webp']} />
+                  <Image src={shots[i].src} alt={shots[i].alt} widths={[260, 520]} sizes="260px" formats={['avif', 'webp']} />
                 ) : (
                   <TapBreakScreen variant={v} lang={lang} />
                 )}
@@ -93,10 +91,12 @@ const links = [
               <div class="cs__diagram-scroll">
                 <Diagram name={p.diagram} lang={lang} alt={p.diagramAlt ?? p.title} uid={`cs-${p.key}`} />
               </div>
-              <figcaption class="meta">
-                <span class="swatch" aria-hidden="true" />
-                {d.case.diagramNote}
-              </figcaption>
+              {hasMine && (
+                <figcaption class="meta">
+                  <span class="swatch" aria-hidden="true" />
+                  {d.case.diagramNote}
+                </figcaption>
+              )}
             </figure>
           )
         )
@@ -185,6 +185,24 @@ const links = [
     margin-top: var(--s-1);
   }
 
+  .status {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    color: var(--text);
+  }
+
+  .status__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
   .draft {
     justify-self: start;
     padding: 4px 10px;
@@ -224,7 +242,7 @@ const links = [
 
   @media (min-width: 1024px) {
     .facts {
-      grid-template-columns: 1.4fr 1fr 1fr 1.4fr;
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     }
 
     .facts > div {

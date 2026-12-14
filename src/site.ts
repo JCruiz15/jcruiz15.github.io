@@ -7,16 +7,14 @@ export const SITE = {
   name: 'Juan Carlos Ruiz',
   shortName: 'JC',
   fullName: 'Juan Carlos Ruiz Ruiz',
-  // TODO: public email address to publish.
-  email: 'hello@example.com',
+  email: 'juancaruru@gmail.com',
   github: 'https://github.com/JCruiz15',
-  // TODO: LinkedIn profile URL.
-  linkedin: 'https://www.linkedin.com/',
+  linkedin: 'https://www.linkedin.com/in/juanca-ruiz',
   company: 'Ágora Datalab',
   alumniOf: 'Universidad de Málaga',
   tapbreak: {
     // TODO: public demo URL and repository (leave '' to hide the button).
-    demo: '',
+    demo: 'https://tapbreak.web.app/',
     repo: '',
   },
 } as const;

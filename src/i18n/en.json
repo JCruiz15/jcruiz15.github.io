@@ -42,7 +42,7 @@
     "label": "About",
     "title": "About",
     "paragraphs": [
-      "I’m a software engineer in Málaga with a background in Health Engineering and a master’s in Software Engineering and AI. At Ágora Datalab I work on European data spaces: I built the platform’s user interface and the backend microservices behind it, and I help run its Eclipse EDC connectors.",
+      "I’m a software engineer in Málaga with a background in Health Engineering and a master’s in Software Engineering and AI. At Ágora Datalab I work on European data spaces: I built the platform’s user interface and the backend microservices behind it, and I help run its dataspace connectors.",
       "I like the part of the job where a complex system has to make sense to someone non-technical. That shaped our LLM-based metadata extractor, where I owned the review interface, deployment and integration. I also present our technology to company and institution leaders, most recently at AI Expo Granada.",
       "Outside work I coach youth basketball at EBG Málaga. TapBreak, my side project, started on the bench."
     ],
@@ -54,7 +54,6 @@
           "TypeScript",
           "JavaScript",
           "React",
-          "Astro",
           "HTML & CSS",
           "Progressive Web Apps",
           "Android",
@@ -65,13 +64,14 @@
         "title": "Backend & infrastructure",
         "items": [
           "Java",
-          "Eclipse EDC",
+          "Python",
+          "Flask",
           "Microservices & REST APIs",
           "Docker",
           "Traefik",
           "Authelia",
           "AWS",
-          "Linux"
+          "Kubernetes"
         ]
       },
       {
@@ -79,11 +79,9 @@
         "items": [
           "Python",
           "LLMs",
-          "Fine-tuning for latency",
-          "Multimodal inputs",
-          "Metadata extraction",
-          "Data spaces",
-          "SQL"
+          "SQL",
+          "MongoDB",
+          "Redis"
         ]
       }
     ],

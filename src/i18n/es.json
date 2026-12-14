@@ -42,7 +42,7 @@
     "label": "Sobre mí",
     "title": "Sobre mí",
     "paragraphs": [
-      "Soy ingeniero de software en Málaga, graduado en Ingeniería de la Salud y con un máster en Ingeniería del Software e Inteligencia Artificial. En Ágora Datalab trabajo en espacios de datos europeos: construí la interfaz de la plataforma y los microservicios que la sostienen, y participo en la gestión de sus conectores Eclipse EDC.",
+      "Soy ingeniero de software en Málaga, graduado en Ingeniería de la Salud y con un máster en Ingeniería del Software e Inteligencia Artificial. En Ágora Datalab trabajo en espacios de datos europeos: construí la interfaz de la plataforma y los microservicios que la sostienen, y participo en la gestión de sus conectores.",
       "Me gusta la parte del trabajo en la que un sistema complejo tiene que entenderlo alguien sin perfil técnico. Eso marcó nuestro extractor de metadatos con LLM, donde me encargué de la interfaz de revisión, el despliegue y la integración. También presento nuestra tecnología a directivos de empresas e instituciones, por ejemplo en la AI Expo de Granada.",
       "Fuera del trabajo entreno baloncesto de cantera en EBG Málaga. TapBreak, mi proyecto personal, nació en el banquillo."
     ],
@@ -54,7 +54,6 @@
           "TypeScript",
           "JavaScript",
           "React",
-          "Astro",
           "HTML y CSS",
           "Progressive Web Apps",
           "Android",
@@ -65,13 +64,14 @@
         "title": "Backend e infraestructura",
         "items": [
           "Java",
-          "Eclipse EDC",
+          "Python",
+          "Flask",
           "Microservicios y APIs REST",
           "Docker",
           "Traefik",
           "Authelia",
           "AWS",
-          "Linux"
+          "Kubernetes"
         ]
       },
       {
@@ -79,11 +79,9 @@
         "items": [
           "Python",
           "LLMs",
-          "Fine-tuning para latencia",
-          "Entradas multimodales",
-          "Extracción de metadatos",
-          "Espacios de datos",
-          "SQL"
+          "SQL",
+          "MongoDB",
+          "Redis"
         ]
       }
     ],

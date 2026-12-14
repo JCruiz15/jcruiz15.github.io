@@ -1,43 +1,36 @@
 import type { Lang } from '../i18n';
 
-/** TODO: confirm exact official titles, years and final-project titles. */
-export const education: Record<Lang, { degree: string; school: string; years: string; note?: string }[]> = {
+export const education: Record<Lang, { degree: string; school?: string; years: string; note?: string }[]> = {
   en: [
     {
       degree: 'Master’s in Software Engineering and Artificial Intelligence',
       school: 'Universidad de Málaga',
-      years: '[years]',
-      note: '[Optional: final project title]',
+      years: '2023–2024',
     },
     {
       degree: 'Degree in Health Engineering',
       school: 'Universidad de Málaga',
-      years: '[years]',
-      note: '[Optional: final project title]',
+      years: '2019–2023',
     },
     {
       degree: 'English C1 certificate',
-      school: '[Issuer]',
-      years: '[year]',
+      years: '2018',
     },
   ],
   es: [
     {
       degree: 'Máster en Ingeniería del Software e Inteligencia Artificial',
       school: 'Universidad de Málaga',
-      years: '[años]',
-      note: '[Opcional: título del TFM]',
+      years: '2023–2024',
     },
     {
       degree: 'Grado en Ingeniería de la Salud',
       school: 'Universidad de Málaga',
-      years: '[años]',
-      note: '[Opcional: título del TFG]',
+      years: '2019–2023',
     },
     {
       degree: 'Certificado de inglés C1',
-      school: '[Entidad]',
-      years: '[año]',
+      years: '2018',
     },
   ],
 };

@@ -6,7 +6,7 @@ summary: Una app web para registrar contraataques desde la banda con un toque y 
 label: Proyecto personal
 kind: personal
 role: "En solitario: diseño, desarrollo y pruebas con mi equipo"
-period: "[confirmar] – actualidad"
+period: "oct 2026 – actualidad"
 team: Solo yo, con el feedback de entrenadores de EBG Málaga
 stack: [PWA, Almacenamiento local offline, Exportación JSON · hoja de cálculo · PDF]
 tags:
@@ -16,6 +16,7 @@ tags:
   - { name: Analítica deportiva, kind: data }
   - { name: Exportación de datos, kind: data }
 order: 1
+status: Beta · 4 equipos del club
 featured: true
 pitch: Un delegado de equipo tiene unos segundos para apuntar un contraataque en pleno partido amateur. TapBreak lo reduce a un toque y convierte la temporada en números útiles para el entrenador.
 problem: Los entrenadores quieren datos de contraataques, pero en un banquillo amateur nadie tiene tiempo de apuntarlos durante el partido.
@@ -49,4 +50,4 @@ Sin cuenta de desarrollador de iOS ni presupuesto, una app nativa habría dejado
 
 ## Resultado
 
-TapBreak se usa en el banquillo de EBG Málaga. [confirmar: número de equipos o partidos registrados, si quieres compartirlo.]
+TapBreak está en fase de beta testing con cuatro equipos de EBG Málaga. Por ahora, los entrenadores participantes señalan una mejora clara en la forma de analizar sus partidos.

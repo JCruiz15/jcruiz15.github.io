@@ -5,6 +5,8 @@ import ProjectCard from '../ProjectCard.astro';
 import DeviceFrame from '../DeviceFrame.astro';
 import TapBreakScreen from '../TapBreakScreen.astro';
 import Diagram from '../Diagram.astro';
+import { Image } from 'astro:assets';
+import { tapbreakShots } from '../../data/screenshots';
 import Icon from '../Icon.astro';
 import { t, projectPath, type Lang } from '../../i18n';
 import { SITE } from '../../site';
@@ -19,6 +21,7 @@ const personal = (await getCollection('projects', (e) => e.id.startsWith(`${lang
   (a, b) => a.data.order - b.data.order,
 );
 const single = personal.length === 1;
+const shots = tapbreakShots(lang);
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-title">
@@ -42,10 +45,18 @@ const single = personal.length === 1;
                   {p.data.key === 'tapbreak' ? (
                     <>
                       <DeviceFrame class="mini">
-                        <TapBreakScreen variant="capture" lang={lang} />
+                        {shots[1] ? (
+                          <Image src={shots[1].src} alt="" widths={[180, 360]} sizes="180px" formats={['avif', 'webp']} />
+                        ) : (
+                          <TapBreakScreen variant="capture" lang={lang} />
+                        )}
                       </DeviceFrame>
                       <DeviceFrame class="mini">
-                        <TapBreakScreen variant="stats" lang={lang} />
+                        {shots[2] ? (
+                          <Image src={shots[2].src} alt="" widths={[180, 360]} sizes="180px" formats={['avif', 'webp']} />
+                        ) : (
+                          <TapBreakScreen variant="stats" lang={lang} />
+                        )}
                       </DeviceFrame>
                     </>
                   ) : (

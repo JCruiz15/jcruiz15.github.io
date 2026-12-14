@@ -58,8 +58,8 @@ export const diagrams: Record<string, { full: DiagramSpec; card: DiagramSpec }> 
         { id: 'gw', x: 260, y: 56, w: 180, h: 76, label: 'Traefik + Authelia', sub: { en: 'routing · SSO', es: 'enrutado · SSO' } },
         { id: 'ui', x: 500, y: 56, w: 180, h: 76, label: { en: 'Platform UI', es: 'Interfaz' }, sub: 'web app', mine: true },
         { id: 'ms', x: 740, y: 56, w: 200, h: 76, label: { en: 'Microservices', es: 'Microservicios' }, sub: 'REST · Java', mine: true },
-        { id: 'edc', x: 740, y: 280, w: 200, h: 76, label: { en: 'EDC connector', es: 'Conector EDC' }, sub: 'Eclipse EDC', mine: 'partial' },
-        { id: 'peers', x: 350, y: 280, w: 200, h: 76, label: { en: 'Other participants', es: 'Otros participantes' }, sub: { en: 'their EDC connectors', es: 'sus conectores EDC' } },
+        { id: 'edc', x: 740, y: 280, w: 200, h: 76, label: { en: 'Connector', es: 'Conector' }, sub: { en: 'our participant', es: 'nuestro participante' }, mine: 'partial' },
+        { id: 'peers', x: 350, y: 280, w: 200, h: 76, label: { en: 'Other participants', es: 'Otros participantes' }, sub: { en: 'their connectors', es: 'sus conectores' } },
       ],
       edges: [
         { from: 'user', to: 'gw' },
@@ -76,7 +76,7 @@ export const diagrams: Record<string, { full: DiagramSpec; card: DiagramSpec }> 
       nodes: [
         { id: 'ui', x: 30, y: 40, w: 190, h: 70, label: { en: 'Platform UI', es: 'Interfaz' }, mine: true },
         { id: 'ms', x: 260, y: 40, w: 190, h: 70, label: { en: 'Services', es: 'Servicios' }, mine: true },
-        { id: 'edc', x: 260, y: 190, w: 190, h: 70, label: 'EDC', mine: 'partial' },
+        { id: 'edc', x: 260, y: 190, w: 190, h: 70, label: { en: 'Connector', es: 'Conector' }, mine: 'partial' },
         { id: 'peers', x: 30, y: 190, w: 190, h: 70, label: { en: 'Partners', es: 'Socios' } },
       ],
       edges: [
@@ -161,33 +161,42 @@ export const diagrams: Record<string, { full: DiagramSpec; card: DiagramSpec }> 
     },
   },
 
-  enbic2: {
+  titan: {
     full: {
       w: 960,
-      h: 300,
+      h: 420,
       font: 15,
+      groups: [{ x: 230, y: 36, w: 490, h: 360, label: 'TITAN' }],
       nodes: [
-        { id: 'in', x: 40, y: 110, w: 220, h: 80, label: { en: '[Input]', es: '[Entrada]' } },
-        { id: 'me', x: 370, y: 110, w: 220, h: 80, label: { en: '[What I built]', es: '[Qué construí]' }, mine: true },
-        { id: 'out', x: 700, y: 110, w: 220, h: 80, label: { en: '[Output]', es: '[Salida]' } },
+        { id: 'user', x: 20, y: 90, w: 180, h: 76, label: { en: 'Researcher', es: 'Investigador' }, sub: { en: 'no data engineering', es: 'sin ingeniería de datos' }, actor: true },
+        { id: 'ui', x: 260, y: 90, w: 200, h: 76, label: { en: 'Workflow editor', es: 'Editor de flujos' }, sub: { en: 'improved with the team', es: 'mejorado con el equipo' }, mine: 'partial' },
+        { id: 'comps', x: 260, y: 280, w: 200, h: 76, label: { en: 'Components', es: 'Componentes' }, sub: { en: 'BIGOWL · optimized', es: 'BIGOWL · optimizados' }, mine: true },
+        { id: 'orch', x: 500, y: 90, w: 190, h: 76, label: 'DRAMA', sub: { en: 'orchestrator', es: 'orquestador' } },
+        { id: 'spark', x: 500, y: 280, w: 190, h: 76, label: 'Apache Spark', sub: { en: 'Big Data cluster', es: 'clúster Big Data' } },
+        { id: 'ds', x: 770, y: 185, w: 170, h: 76, label: { en: 'Data space', es: 'Espacio de datos' }, sub: { en: 'our platform', es: 'nuestra plataforma' } },
       ],
       edges: [
-        { from: 'in', to: 'me', mine: true },
-        { from: 'me', to: 'out', mine: true },
+        { from: 'user', to: 'ui' },
+        { from: 'ui', to: 'comps', dir: 'v', both: true },
+        { from: 'ui', to: 'orch', label: { en: 'run', es: 'ejecutar' } },
+        { from: 'orch', to: 'spark', dir: 'v' },
+        { from: 'orch', to: 'ds', both: true, mine: true, dir: 'h', label: { en: 'interop', es: 'interop.' } },
       ],
     },
     card: {
       w: 480,
       h: 300,
-      font: 19,
+      font: 18,
       nodes: [
-        { id: 'a', x: 20, y: 115, w: 120, h: 70, label: '···' },
-        { id: 'me', x: 180, y: 115, w: 120, h: 70, label: 'EnBiC2', mine: true },
-        { id: 'b', x: 340, y: 115, w: 120, h: 70, label: '···' },
+        { id: 'ui', x: 30, y: 50, w: 190, h: 66, label: 'Editor', mine: 'partial' },
+        { id: 'orch', x: 260, y: 50, w: 190, h: 66, label: 'DRAMA' },
+        { id: 'comps', x: 30, y: 190, w: 190, h: 66, label: { en: 'Components', es: 'Componentes' }, mine: true },
+        { id: 'ds', x: 260, y: 190, w: 190, h: 66, label: { en: 'Data space', es: 'Esp. de datos' }, mine: true },
       ],
       edges: [
-        { from: 'a', to: 'me' },
-        { from: 'me', to: 'b' },
+        { from: 'ui', to: 'orch' },
+        { from: 'ui', to: 'comps', dir: 'v', both: true },
+        { from: 'orch', to: 'ds', dir: 'v', both: true, mine: true },
       ],
     },
   },

@@ -1,7 +1,7 @@
 ---
 company: Ágora Datalab
 role: Ingeniero de software
-period: "[inicio] – actualidad"
+period: "mar 2025 – actualidad"
 location: Málaga
 current: true
 summary: "Construyo la plataforma europea de espacios de datos de principio a fin: interfaz, microservicios, conectores y la infraestructura que la mantiene en marcha."

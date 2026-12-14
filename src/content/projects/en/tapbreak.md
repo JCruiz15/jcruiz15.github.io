@@ -6,7 +6,7 @@ summary: A tap-first web app for logging fast breaks courtside and analyzing the
 label: Personal project
 kind: personal
 role: Solo — design, development, testing with my team
-period: "[confirm] – Present"
+period: "Oct 2026 – Present"
 team: Just me, with feedback from EBG Málaga coaches
 stack: [PWA, Offline-first local storage, JSON · spreadsheet · PDF export]
 tags:
@@ -16,6 +16,7 @@ tags:
   - { name: Sports analytics, kind: data }
   - { name: Data export, kind: data }
 order: 1
+status: Beta · 4 club teams
 featured: true
 pitch: A team delegate has a few seconds to log a fast break during a live amateur game. TapBreak makes that one tap, and turns the season into numbers the coach can use.
 problem: Coaches want fast-break numbers, but nobody on an amateur bench has time to write them down mid-game.
@@ -49,4 +50,4 @@ Without an iOS developer account or a budget, a native app would have excluded h
 
 ## Result
 
-TapBreak is in use on the bench at EBG Málaga. [confirm: number of teams or games logged, if you want to share one.]
+TapBreak is in beta testing with four EBG Málaga teams. So far, the coaches taking part report a clear improvement in how they analyze their games.

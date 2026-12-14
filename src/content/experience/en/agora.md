@@ -1,7 +1,7 @@
 ---
 company: Ágora Datalab
 role: Software Engineer
-period: "[start] – Present"
+period: "Mar 2025 – Present"
 location: Málaga
 current: true
 summary: I build the European data-space platform end to end — interface, microservices, connectors and the infrastructure that keeps it running.

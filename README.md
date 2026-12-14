@@ -1,7 +1,6 @@
 # jcruiz15.github.io
 
 Personal portfolio of Juan Carlos Ruiz: a static, bilingual (EN / ES) Astro site deployed to GitHub Pages.
-The design follows `Portfolio design plan.md`.
 
 ## Develop
 

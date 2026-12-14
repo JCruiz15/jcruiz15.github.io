@@ -21,7 +21,7 @@ const items = education[lang];
             <li class="edu__item">
               <p class="meta">{e.years}</p>
               <h3 class="h3">{e.degree}</h3>
-              <p>{e.school}</p>
+              {e.school && <p>{e.school}</p>}
               {e.note && <p class="small muted">{e.note}</p>}
             </li>
           ))

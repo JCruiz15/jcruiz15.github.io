@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { tapbreakShots } from '../../data/screenshots';
 import Button from '../Button.astro';
 import DeviceFrame from '../DeviceFrame.astro';
 import TapBreakScreen from '../TapBreakScreen.astro';
@@ -20,12 +20,7 @@ const [p] = await getCollection('projects', (e) => e.id.startsWith(`${lang}/`) &
 const data = p.data;
 
 // Real screenshots (2x exports) in src/assets/tapbreak/ replace the drawn placeholders.
-const shots = Object.entries(
-  import.meta.glob<{ default: ImageMetadata }>('../../assets/tapbreak/*.{png,jpg,jpeg,webp}', { eager: true }),
-)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([, m]) => m.default)
-  .slice(0, 3);
+const shots = tapbreakShots(lang);
 const variants = ['capture', 'games', 'stats'] as const;
 const demo = data.links.demo || SITE.tapbreak.demo;
 const code = data.links.code || SITE.tapbreak.repo;
@@ -40,7 +35,10 @@ const code = data.links.code || SITE.tapbreak.repo;
 
     <article class="feature" data-reveal>
       <div class="feature__text">
-        <p class="label">{d.featured.kicker}</p>
+        <div class="feature__kicker">
+          <p class="label">{d.featured.kicker}</p>
+          {data.status && <p class="status meta"><span class="status__dot" aria-hidden="true" />{data.status}</p>}
+        </div>
         <div class="feature__title">
           <TapBreakLogo size={40} />
           <h3 class="h2">{data.title}</h3>
@@ -86,7 +84,7 @@ const code = data.links.code || SITE.tapbreak.repo;
           variants.map((v, i) => (
             <DeviceFrame class={`phone phone--${i}`}>
               {shots[i] ? (
-                <Image src={shots[i]} alt="" widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} />
+                <Image src={shots[i].src} alt={shots[i].alt} widths={[240, 480]} sizes="240px" formats={['avif', 'webp']} />
               ) : (
                 <TapBreakScreen variant={v} lang={lang} />
               )}
@@ -135,6 +133,30 @@ const code = data.links.code || SITE.tapbreak.repo;
     display: grid;
     gap: var(--s-5);
     align-content: start;
+  }
+
+  .feature__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-4);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    color: var(--text);
+  }
+
+  .status__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
   }
 
   .feature__title {

@@ -20,8 +20,8 @@ const projects = defineCollection({
     label: z.string(),
     kind: z.enum(['personal', 'work']),
     role: z.string(),
-    period: z.string(),
-    team: z.string(),
+    period: z.string().optional(),
+    team: z.string().optional(),
     stack: z.array(z.string()),
     tags: z.array(tag),
     diagram: z.string().optional(),
@@ -36,6 +36,8 @@ const projects = defineCollection({
     order: z.number(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
+    /** Short status line, e.g. "Beta · 4 club teams". */
+    status: z.string().optional(),
     /** For the featured block on the home page. */
     pitch: z.string().optional(),
     problem: z.string().optional(),
