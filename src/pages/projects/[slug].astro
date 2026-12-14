@@ -1,0 +1,9 @@
+---
+import CaseStudy from '../../components/CaseStudy.astro';
+import { caseStudyPaths } from '../../lib';
+
+export const getStaticPaths = () => caseStudyPaths('en');
+const { entry, next, altSlug } = Astro.props;
+---
+
+<CaseStudy lang="en" entry={entry} next={next} altSlug={altSlug} />

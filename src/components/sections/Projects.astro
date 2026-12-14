@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeader from '../SectionHeader.astro';
+import ProjectCard from '../ProjectCard.astro';
+import DeviceFrame from '../DeviceFrame.astro';
+import TapBreakScreen from '../TapBreakScreen.astro';
+import Diagram from '../Diagram.astro';
+import Icon from '../Icon.astro';
+import { t, projectPath, type Lang } from '../../i18n';
+import { SITE } from '../../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+
+const personal = (await getCollection('projects', (e) => e.id.startsWith(`${lang}/`) && e.data.kind === 'personal')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const single = personal.length === 1;
+---
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div class="container section-grid">
+    <SectionHeader num="04" label={d.projects.label} title={d.projects.title} id="projects-title" />
+    <div class="section-body">
+      <p class="muted intro">{d.projects.intro}</p>
+      <ul class:list={['grid', { 'grid--single': single }]} role="list" data-reveal>
+        {
+          personal.map((p) => (
+            <li class="grid__item">
+              <ProjectCard
+                href={projectPath(lang, p.data.urlSlug)}
+                title={p.data.title}
+                label={p.data.label}
+                summary={p.data.summary}
+                tags={p.data.tags}
+                cta={d.case.caseStudy}
+              >
+                <div slot="visual" class="mini-phones">
+                  {p.data.key === 'tapbreak' ? (
+                    <>
+                      <DeviceFrame class="mini">
+                        <TapBreakScreen variant="capture" lang={lang} />
+                      </DeviceFrame>
+                      <DeviceFrame class="mini">
+                        <TapBreakScreen variant="stats" lang={lang} />
+                      </DeviceFrame>
+                    </>
+                  ) : (
+                    p.data.diagram && (
+                      <Diagram name={p.data.diagram} variant="card" lang={lang} alt={p.data.diagramAlt ?? ''} uid={`pp-${p.data.key}`} />
+                    )
+                  )}
+                </div>
+              </ProjectCard>
+            </li>
+          ))
+        }
+        {
+          personal.length < 3 && (
+            <li class="grid__item">
+              <a class="more" href={SITE.github} target="_blank" rel="noopener noreferrer">
+                <span class="label">{d.projects.more}</span>
+                <span class="more__link">
+                  <Icon name="github" />
+                  {d.projects.moreLink}
+                  <Icon name="external" size={16} />
+                </span>
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intro {
+    margin-bottom: var(--s-6);
+    max-width: var(--measure);
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid--single .grid__item:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  .grid__item {
+    display: flex;
+  }
+
+  .grid__item > :global(*) {
+    flex: 1;
+  }
+
+  .mini-phones {
+    align-self: start;
+    display: flex;
+    justify-content: center;
+    gap: var(--s-4);
+    width: 100%;
+    height: 100%;
+    padding-top: var(--s-4);
+  }
+
+  .mini-phones :global(.mini) {
+    width: min(34%, 170px);
+    align-self: flex-start;
+  }
+
+  .mini-phones :global(.mini:nth-child(2)) {
+    margin-top: var(--s-6);
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--s-4);
+    min-height: 220px;
+    padding: var(--s-5);
+    border: 1px dashed var(--border);
+    border-radius: var(--r-card);
+    text-decoration: none;
+    transition:
+      border-color var(--t-fast) var(--ease),
+      background-color var(--t-fast) var(--ease);
+  }
+
+  .more:hover {
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+
+  .more__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-weight: 500;
+  }
+</style>

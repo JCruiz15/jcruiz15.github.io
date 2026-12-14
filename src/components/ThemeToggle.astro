@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  data-label-light={d.a11y.themeToLight}
+  data-label-dark={d.a11y.themeToDark}
+  aria-label={d.a11y.themeToDark}
+>
+  <Icon name="moon" class="i-moon" />
+  <Icon name="sun" class="i-sun" />
+</button>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r-btn);
+    color: var(--muted);
+    transition:
+      color var(--t-fast) var(--ease),
+      background-color var(--t-fast) var(--ease);
+  }
+
+  .theme-toggle:hover {
+    color: var(--text);
+    background: var(--subtle);
+  }
+
+  .theme-toggle :global(.icon) {
+    grid-area: 1 / 1;
+  }
+
+  .theme-toggle :global(.i-sun) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.i-sun) {
+    display: block;
+  }
+
+  :global([data-theme='dark']) .theme-toggle :global(.i-moon) {
+    display: none;
+  }
+</style>

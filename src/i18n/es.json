@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "homeTitle": "Juan Carlos Ruiz — Ingeniero de software, full stack, datos e IA",
+    "homeDescription": "Ingeniero de software en Málaga que construye productos completos alrededor de los datos y la IA: la interfaz que usa la gente, los servicios que hay detrás y los modelos que los sostienen.",
+    "notFoundTitle": "Página no encontrada — Juan Carlos Ruiz"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "themeToLight": "Cambiar a tema claro",
+    "themeToDark": "Cambiar a tema oscuro",
+    "language": "Idioma",
+    "switchTo": "Read in English",
+    "copyEmail": "Copiar dirección de correo",
+    "home": "Juan Carlos Ruiz, inicio",
+    "opensNewTab": "(se abre en una pestaña nueva)",
+    "screenshots": "Pantallas de la app"
+  },
+  "nav": {
+    "about": "Sobre mí",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "education": "Formación",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "close": "Cerrar"
+  },
+  "hero": {
+    "eyebrow": "Ingeniero de software · Málaga, España",
+    "hello": "Hola, soy",
+    "name": "Juan Carlos.",
+    "lead": "Construyo productos completos alrededor de los datos y la IA: desde la interfaz que usa la gente hasta los servicios y modelos que hay detrás.",
+    "primary": "Ver mi trabajo",
+    "secondary": "Hablemos",
+    "now": "Ahora",
+    "nowRole": "Ingeniero de software en",
+    "photoAlt": "Retrato de Juan Carlos Ruiz"
+  },
+  "about": {
+    "label": "Sobre mí",
+    "title": "Sobre mí",
+    "paragraphs": [
+      "Soy ingeniero de software en Málaga, graduado en Ingeniería de la Salud y con un máster en Ingeniería del Software e Inteligencia Artificial. En Ágora Datalab trabajo en espacios de datos europeos: construí la interfaz de la plataforma y los microservicios que la sostienen, y participo en la gestión de sus conectores Eclipse EDC.",
+      "Me gusta la parte del trabajo en la que un sistema complejo tiene que entenderlo alguien sin perfil técnico. Eso marcó nuestro extractor de metadatos con LLM, donde me encargué de la interfaz de revisión, el despliegue y la integración. También presento nuestra tecnología a directivos de empresas e instituciones, por ejemplo en la AI Expo de Granada.",
+      "Fuera del trabajo entreno baloncesto de cantera en EBG Málaga. TapBreak, mi proyecto personal, nació en el banquillo."
+    ],
+    "toolbox": "Herramientas",
+    "columns": [
+      {
+        "title": "Producto y frontend",
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Astro",
+          "HTML y CSS",
+          "Progressive Web Apps",
+          "Android",
+          "UX para usuarios no técnicos"
+        ]
+      },
+      {
+        "title": "Backend e infraestructura",
+        "items": [
+          "Java",
+          "Eclipse EDC",
+          "Microservicios y APIs REST",
+          "Docker",
+          "Traefik",
+          "Authelia",
+          "AWS",
+          "Linux"
+        ]
+      },
+      {
+        "title": "Datos e IA",
+        "items": [
+          "Python",
+          "LLMs",
+          "Fine-tuning para latencia",
+          "Entradas multimodales",
+          "Extracción de metadatos",
+          "Espacios de datos",
+          "SQL"
+        ]
+      }
+    ],
+    "languages": "Idiomas: español (nativo), inglés (C1)."
+  },
+  "featured": {
+    "label": "Destacado",
+    "title": "Proyecto destacado",
+    "kicker": "Proyecto personal",
+    "problem": "Problema",
+    "built": "Qué construí",
+    "stack": "Stack",
+    "caseStudy": "Leer el caso de estudio",
+    "tryApp": "Probar la app",
+    "code": "Código"
+  },
+  "experience": {
+    "label": "Experiencia",
+    "title": "Experiencia",
+    "current": "Puesto actual",
+    "projectsIn": "Proyectos",
+    "talks": "Charlas"
+  },
+  "projects": {
+    "label": "Proyectos",
+    "title": "Proyectos",
+    "intro": "Proyectos personales. Los proyectos profesionales están en Experiencia.",
+    "more": "Vendrán más",
+    "moreLink": "Ver GitHub"
+  },
+  "education": {
+    "label": "Formación",
+    "title": "Formación"
+  },
+  "contact": {
+    "label": "Contacto",
+    "title": "Contacto",
+    "line": "Hablemos.",
+    "intro": "La forma más rápida de contactarme es por correo. Suelo responder en un par de días.",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "footer": {
+    "built": "Hecho con Astro, alojado en GitHub Pages",
+    "top": "Volver arriba"
+  },
+  "case": {
+    "allWork": "Todo el trabajo",
+    "role": "Rol",
+    "period": "Periodo",
+    "team": "Equipo",
+    "stack": "Stack",
+    "links": "Enlaces",
+    "next": "Siguiente proyecto",
+    "caseStudy": "Caso de estudio",
+    "diagramNote": "Remarcado en arcilla: las partes que construí.",
+    "draft": "Borrador: algunos detalles están pendientes de confirmar."
+  },
+  "notFound": {
+    "title": "Esta página no existe.",
+    "text": "Puede que el enlace sea antiguo o que la página se haya movido.",
+    "home": "Volver al inicio"
+  },
+  "links": {
+    "demo": "App en vivo",
+    "code": "Código",
+    "slides": "Diapositivas de la charla"
+  }
+}

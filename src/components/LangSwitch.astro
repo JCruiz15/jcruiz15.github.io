@@ -1,0 +1,67 @@
+---
+import { t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  altPath: string;
+}
+const { lang, altPath } = Astro.props;
+const d = t(lang);
+const enHref = lang === 'en' ? undefined : altPath;
+const esHref = lang === 'es' ? undefined : altPath;
+---
+
+<div class="lang" role="group" aria-label={d.a11y.language}>
+  {
+    enHref ? (
+      <a href={enHref} hreflang="en" lang="en" aria-label="Read in English">EN</a>
+    ) : (
+      <span aria-current="true">EN</span>
+    )
+  }
+  <span class="sep" aria-hidden="true">/</span>
+  {
+    esHref ? (
+      <a href={esHref} hreflang="es" lang="es" aria-label="Leer en español">ES</a>
+    ) : (
+      <span aria-current="true">ES</span>
+    )
+  }
+</div>
+
+<style>
+  .lang {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    color: var(--muted);
+  }
+
+  .lang a,
+  .lang span[aria-current] {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .lang span[aria-current] {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .lang a {
+    color: var(--muted);
+    transition: color var(--t-fast) var(--ease);
+  }
+
+  .lang a:hover {
+    color: var(--text);
+  }
+
+  .sep {
+    opacity: 0.6;
+  }
+</style>

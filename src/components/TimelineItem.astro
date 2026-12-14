@@ -1,0 +1,87 @@
+---
+interface Props {
+  period: string;
+  company: string;
+  companyNote?: string;
+  location?: string;
+  current?: boolean;
+  currentLabel: string;
+}
+const { period, company, companyNote, location, current = false, currentLabel } = Astro.props;
+---
+
+<li class:list={['tl-item', { 'tl-item--current': current }]}>
+  <span class="tl-dot" aria-hidden="true"></span>
+  <div class="tl-when">
+    <p class="meta">{period}</p>
+    <p class="tl-company">{company}</p>
+    {companyNote && <p class="meta">{companyNote}</p>}
+    {location && <p class="meta tl-loc">{location}</p>}
+    {current && <p class="sr-only">{currentLabel}</p>}
+  </div>
+  <div class="tl-what">
+    <slot />
+  </div>
+</li>
+
+<style>
+  .tl-item {
+    position: relative;
+    display: grid;
+    gap: var(--s-4);
+    padding-left: var(--s-6);
+    padding-bottom: var(--s-8);
+  }
+
+  .tl-item:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Connecting line */
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 14px;
+    bottom: -6px;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item:last-child::before {
+    display: none;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--muted);
+    background: var(--bg);
+  }
+
+  .tl-item--current .tl-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    outline: 4px solid var(--accent-soft);
+  }
+
+  .tl-company {
+    font-weight: 600;
+    margin-top: var(--s-1);
+  }
+
+  .tl-loc {
+    margin-top: 2px;
+  }
+
+  @media (min-width: 768px) {
+    .tl-item {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--gutter);
+    }
+  }
+</style>

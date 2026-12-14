@@ -1,0 +1,31 @@
+---
+interface Props {
+  kind?: 'eng' | 'data';
+}
+const { kind = 'eng' } = Astro.props;
+---
+
+<li class:list={['tag', `tag--${kind}`]}><slot /></li>
+
+<style>
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .tag--eng {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .tag--data {
+    background: var(--subtle);
+    color: var(--secondary);
+  }
+</style>

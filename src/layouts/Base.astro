@@ -1,0 +1,172 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+import '../styles/global.css';
+
+import plex400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import plex500 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t, LOCALE_TAG, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of the equivalent page in the other language. */
+  altPath: string;
+  /** OG image key, served at /og/<key>.png */
+  og?: string;
+  isHome?: boolean;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { lang, title, description, altPath, og = 'home', isHome = false, type = 'website', noindex = false } = Astro.props;
+const d = t(lang);
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const alternate = new URL(altPath, SITE.url).href;
+const enHref = lang === 'en' ? canonical : alternate;
+const esHref = lang === 'es' ? canonical : alternate;
+const ogImage = new URL(`/og/${og}.png`, SITE.url).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="es" href={esHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C2026" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={LOCALE_TAG[lang]} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preload" href={plex400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plex500} as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.add('js');
+        let t = null;
+        try {
+          t = localStorage.getItem('theme');
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.dataset.theme = t;
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{d.a11y.skip}</a>
+    <Header lang={lang} altPath={altPath} isHome={isHome} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} altPath={altPath} />
+
+    <script>
+      // Theme toggle
+      const root = document.documentElement;
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+      const syncLabels = () => {
+        const dark = root.dataset.theme === 'dark';
+        toggles.forEach((b) => {
+          b.setAttribute('aria-label', (dark ? b.dataset.labelLight : b.dataset.labelDark) ?? '');
+          b.setAttribute('aria-pressed', String(dark));
+        });
+      };
+
+      const apply = (theme: string) => {
+        const set = () => {
+          root.dataset.theme = theme;
+          syncLabels();
+        };
+        const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+        if (doc.startViewTransition && !reduce.matches) doc.startViewTransition(set);
+        else set();
+      };
+
+      syncLabels();
+      toggles.forEach((b) =>
+        b.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          apply(next);
+        }),
+      );
+
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (err) {}
+        if (!stored) apply(e.matches ? 'dark' : 'light');
+      });
+
+      // Section reveal, first time only
+      const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      targets.forEach((el) => [...el.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i))));
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        );
+        targets.forEach((el) => io.observe(el));
+      } else {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

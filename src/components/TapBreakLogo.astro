@@ -1,0 +1,27 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 40 } = Astro.props;
+---
+
+<span class="tb-logo" style={`--size:${size}px`} aria-hidden="true">TB</span>
+
+<style>
+  .tb-logo {
+    display: inline-grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: calc(var(--size) * 0.22);
+    background: var(--accent);
+    color: var(--surface);
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-weight: 500;
+    font-size: calc(var(--size) * 0.42);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    flex: none;
+  }
+</style>

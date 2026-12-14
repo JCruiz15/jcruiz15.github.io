@@ -1,0 +1,58 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import { education } from '../../data/education';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+const items = education[lang];
+---
+
+<section class="section" id="education" aria-labelledby="education-title">
+  <div class="container section-grid">
+    <SectionHeader num="05" label={d.education.label} title={d.education.title} id="education-title" />
+    <div class="section-body">
+      <ul class="edu" role="list" data-reveal>
+        {
+          items.map((e) => (
+            <li class="edu__item">
+              <p class="meta">{e.years}</p>
+              <h3 class="h3">{e.degree}</h3>
+              <p>{e.school}</p>
+              {e.note && <p class="small muted">{e.note}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu {
+    display: grid;
+    gap: 0 var(--gutter);
+  }
+
+  @media (min-width: 640px) {
+    .edu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .edu__item {
+    display: grid;
+    align-content: start;
+    gap: var(--s-2);
+    padding-block: var(--s-5);
+    border-top: 1px solid var(--border);
+  }
+
+  .edu__item .h3 {
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+</style>

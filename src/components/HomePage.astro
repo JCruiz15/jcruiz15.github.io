@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './sections/Hero.astro';
+import About from './sections/About.astro';
+import Featured from './sections/Featured.astro';
+import Experience from './sections/Experience.astro';
+import Projects from './sections/Projects.astro';
+import Education from './sections/Education.astro';
+import Contact from './sections/Contact.astro';
+import { t, homePath, otherLang, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.fullName,
+  alternateName: SITE.name,
+  url: new URL(homePath(lang), SITE.url).href,
+  jobTitle: lang === 'es' ? 'Ingeniero de software' : 'Software Engineer',
+  worksFor: { '@type': 'Organization', name: SITE.company },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: SITE.alumniOf },
+  address: { '@type': 'PostalAddress', addressLocality: 'Málaga', addressCountry: 'ES' },
+  knowsLanguage: ['es', 'en'],
+  sameAs: [SITE.linkedin, SITE.github],
+};
+---
+
+<Base lang={lang} title={d.meta.homeTitle} description={d.meta.homeDescription} altPath={homePath(otherLang(lang))} og={`home-${lang}`} isHome>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Featured lang={lang} />
+  <Experience lang={lang} />
+  <Projects lang={lang} />
+  <Education lang={lang} />
+  <Contact lang={lang} />
+</Base>

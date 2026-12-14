@@ -1,0 +1,21 @@
+---
+import Tag from './Tag.astro';
+
+interface Props {
+  tags: { name: string; kind: 'eng' | 'data' }[];
+  label?: string;
+}
+const { tags, label } = Astro.props;
+---
+
+<ul class="tags" role="list" aria-label={label}>
+  {tags.map((t) => <Tag kind={t.kind}>{t.name}</Tag>)}
+</ul>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+</style>

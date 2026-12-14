@@ -1,0 +1,180 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import Icon from '../Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { SITE } from '../../site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="container section-grid">
+    <SectionHeader num="06" label={d.contact.label} title={d.contact.title} id="contact-title" />
+    <div class="section-body contact" data-reveal>
+      <p class="display contact__line">{d.contact.line}</p>
+      <p class="muted contact__intro">{d.contact.intro}</p>
+
+      <div class="email">
+        <a class="email__link" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <button
+          class="copy"
+          type="button"
+          data-copy={SITE.email}
+          data-copied={d.contact.copied}
+          aria-label={d.a11y.copyEmail}
+        >
+          <Icon name="copy" size={18} class="i-copy" />
+          <Icon name="check" size={18} class="i-check" />
+          <span data-copy-label>{d.contact.copy}</span>
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+
+      <ul class="social" role="list">
+        <li>
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" />
+            LinkedIn
+            <Icon name="external" size={16} />
+            <span class="sr-only">{d.a11y.opensNewTab}</span>
+          </a>
+        </li>
+        <li>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" />
+            GitHub
+            <Icon name="external" size={16} />
+            <span class="sr-only">{d.a11y.opensNewTab}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]');
+    const status = btn.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    const original = label?.textContent ?? '';
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+      } catch {
+        return;
+      }
+      btn.classList.add('is-copied');
+      if (label) label.textContent = btn.dataset.copied ?? '';
+      if (status) status.textContent = btn.dataset.copied ?? '';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (label) label.textContent = original;
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+  }
+
+  .contact__line {
+    margin-bottom: var(--s-2);
+  }
+
+  .contact__intro {
+    max-width: var(--measure);
+  }
+
+  .email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    padding-block: var(--s-5);
+    border-block: 1px solid var(--border);
+    width: 100%;
+  }
+
+  .email__link {
+    font-size: clamp(1.375rem, 1rem + 1.8vw, 2.625rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--border-strong);
+    overflow-wrap: anywhere;
+    transition: text-decoration-color var(--t-fast) var(--ease);
+  }
+
+  .email__link:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding-inline: var(--s-4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-btn);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--text);
+    transition:
+      background-color var(--t-fast) var(--ease),
+      border-color var(--t-fast) var(--ease);
+  }
+
+  .copy:hover {
+    background: var(--surface);
+    border-color: var(--border-strong);
+  }
+
+  .copy :global(.i-check),
+  .copy.is-copied :global(.i-copy) {
+    display: none;
+  }
+
+  .copy.is-copied :global(.i-check) {
+    display: block;
+    color: var(--accent);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-6);
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .social a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .social a :global(.icon:last-of-type) {
+    color: var(--muted);
+  }
+</style>

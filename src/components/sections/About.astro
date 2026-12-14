@@ -1,0 +1,99 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import { t, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container section-grid">
+    <SectionHeader num="01" label={d.about.label} title={d.about.title} id="about-title" />
+    <div class="section-body">
+      <div class="prose about__text" data-reveal>
+        {d.about.paragraphs.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+      </div>
+
+      <div class="toolbox" data-reveal>
+        <h3 class="label toolbox__title">{d.about.toolbox}</h3>
+        <div class="toolbox__grid">
+          {
+            d.about.columns.map((col, i) => (
+              <div class:list={['toolbox__col', { 'toolbox__col--data': i === 2 }]}>
+                <h4 class="toolbox__head">{col.title}</h4>
+                <ul role="list" class="small">
+                  {col.items.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <p class="meta toolbox__lang">{d.about.languages}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__text p:not(.lead) {
+    color: var(--text);
+  }
+
+  .toolbox {
+    margin-top: var(--s-8);
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .toolbox__grid {
+    display: grid;
+    gap: var(--s-6) var(--gutter);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 640px) {
+    .toolbox__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .toolbox__head {
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    margin-bottom: var(--s-3);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .toolbox__head::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .toolbox__col--data .toolbox__head::before {
+    background: var(--secondary);
+    border-radius: 50%;
+  }
+
+  .toolbox__col ul {
+    display: grid;
+    gap: 6px;
+    color: var(--muted);
+  }
+
+  .toolbox__lang {
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--border);
+  }
+</style>

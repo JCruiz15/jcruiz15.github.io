@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "homeTitle": "Juan Carlos Ruiz — Software Engineer, full stack, data & AI",
+    "homeDescription": "Software engineer in Málaga building complete products around data and AI: the interface people use, the services behind it and the models underneath.",
+    "notFoundTitle": "Page not found — Juan Carlos Ruiz"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme",
+    "language": "Language",
+    "switchTo": "Leer en español",
+    "copyEmail": "Copy email address",
+    "home": "Juan Carlos Ruiz, home",
+    "opensNewTab": "(opens in a new tab)",
+    "screenshots": "App screens"
+  },
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Software engineer · Málaga, Spain",
+    "hello": "Hi, I’m",
+    "name": "Juan Carlos.",
+    "lead": "I build complete products around data and AI — from the interface people use to the services and models behind it.",
+    "primary": "See my work",
+    "secondary": "Get in touch",
+    "now": "Now",
+    "nowRole": "Software Engineer at",
+    "photoAlt": "Portrait of Juan Carlos Ruiz"
+  },
+  "about": {
+    "label": "About",
+    "title": "About",
+    "paragraphs": [
+      "I’m a software engineer in Málaga with a background in Health Engineering and a master’s in Software Engineering and AI. At Ágora Datalab I work on European data spaces: I built the platform’s user interface and the backend microservices behind it, and I help run its Eclipse EDC connectors.",
+      "I like the part of the job where a complex system has to make sense to someone non-technical. That shaped our LLM-based metadata extractor, where I owned the review interface, deployment and integration. I also present our technology to company and institution leaders, most recently at AI Expo Granada.",
+      "Outside work I coach youth basketball at EBG Málaga. TapBreak, my side project, started on the bench."
+    ],
+    "toolbox": "Toolbox",
+    "columns": [
+      {
+        "title": "Product & frontend",
+        "items": [
+          "TypeScript",
+          "JavaScript",
+          "React",
+          "Astro",
+          "HTML & CSS",
+          "Progressive Web Apps",
+          "Android",
+          "UX for non-technical users"
+        ]
+      },
+      {
+        "title": "Backend & infrastructure",
+        "items": [
+          "Java",
+          "Eclipse EDC",
+          "Microservices & REST APIs",
+          "Docker",
+          "Traefik",
+          "Authelia",
+          "AWS",
+          "Linux"
+        ]
+      },
+      {
+        "title": "Data & AI",
+        "items": [
+          "Python",
+          "LLMs",
+          "Fine-tuning for latency",
+          "Multimodal inputs",
+          "Metadata extraction",
+          "Data spaces",
+          "SQL"
+        ]
+      }
+    ],
+    "languages": "Languages: Spanish (native), English (C1)."
+  },
+  "featured": {
+    "label": "Featured",
+    "title": "Featured project",
+    "kicker": "Personal project",
+    "problem": "Problem",
+    "built": "What I built",
+    "stack": "Stack",
+    "caseStudy": "Read the case study",
+    "tryApp": "Try the app",
+    "code": "Code"
+  },
+  "experience": {
+    "label": "Experience",
+    "title": "Experience",
+    "current": "Current role",
+    "projectsIn": "Projects",
+    "talks": "Talks"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "Projects",
+    "intro": "Personal and side projects. Work projects live under Experience.",
+    "more": "More coming",
+    "moreLink": "See GitHub"
+  },
+  "education": {
+    "label": "Education",
+    "title": "Education"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Contact",
+    "line": "Let’s talk.",
+    "intro": "The fastest way to reach me is email. I usually answer within a couple of days.",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "footer": {
+    "built": "Built with Astro, hosted on GitHub Pages",
+    "top": "Back to top"
+  },
+  "case": {
+    "allWork": "All work",
+    "role": "Role",
+    "period": "Period",
+    "team": "Team",
+    "stack": "Stack",
+    "links": "Links",
+    "next": "Next project",
+    "caseStudy": "Case study",
+    "diagramNote": "Outlined in clay: the parts I built.",
+    "draft": "Draft — some details are still being confirmed."
+  },
+  "notFound": {
+    "title": "This page doesn’t exist.",
+    "text": "The link may be old, or the page may have moved.",
+    "home": "Back to home"
+  },
+  "links": {
+    "demo": "Live app",
+    "code": "Code",
+    "slides": "Talk slides"
+  }
+}

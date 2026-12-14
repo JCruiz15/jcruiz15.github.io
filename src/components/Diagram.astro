@@ -1,0 +1,217 @@
+---
+import { diagrams, type DNode, type DEdge } from '../data/diagrams';
+import type { Lang } from '../i18n';
+
+interface Props {
+  name: string;
+  lang: Lang;
+  variant?: 'full' | 'card';
+  /** Accessible description of what the diagram shows. */
+  alt: string;
+  uid: string;
+}
+
+const { name, lang, variant = 'full', alt, uid } = Astro.props;
+const spec = diagrams[name]?.[variant];
+if (!spec) throw new Error(`Unknown diagram: ${name}`);
+
+const tr = (v: string | Record<Lang, string> | undefined) =>
+  v === undefined ? undefined : typeof v === 'string' ? v : v[lang];
+
+const byId = new Map<string, DNode>(spec.nodes.map((n) => [n.id, n]));
+const f = spec.font;
+const charW = f * 0.6;
+
+function route(e: DEdge) {
+  const a = byId.get(e.from)!;
+  const b = byId.get(e.to)!;
+  const ac = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+  const bc = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+  const dx = bc.x - ac.x;
+  const dy = bc.y - ac.y;
+  const horizontal = e.dir ? e.dir === 'h' : Math.abs(dx) >= Math.abs(dy);
+  let d: string;
+  let mid: { x: number; y: number };
+  if (horizontal) {
+    const sx = dx > 0 ? a.x + a.w : a.x;
+    const ex = dx > 0 ? b.x : b.x + b.w;
+    const sy = ac.y;
+    const ey = bc.y;
+    if (Math.abs(sy - ey) < 1) {
+      d = `M${sx} ${sy} H${ex}`;
+    } else {
+      const mx = (sx + ex) / 2;
+      d = `M${sx} ${sy} H${mx} V${ey} H${ex}`;
+    }
+    mid = { x: (sx + ex) / 2, y: (sy + ey) / 2 };
+  } else {
+    const sy = dy > 0 ? a.y + a.h : a.y;
+    const ey = dy > 0 ? b.y : b.y + b.h;
+    const sx = ac.x;
+    const ex = bc.x;
+    if (Math.abs(sx - ex) < 1) {
+      d = `M${sx} ${sy} V${ey}`;
+    } else {
+      const my = (sy + ey) / 2;
+      d = `M${sx} ${sy} V${my} H${ex} V${ey}`;
+    }
+    mid = { x: (sx + ex) / 2, y: (sy + ey) / 2 };
+  }
+  return { d, mid, horizontal };
+}
+
+const edges = spec.edges.map((e) => ({ ...e, ...route(e), text: tr(e.label) }));
+const titleId = `${uid}-title`;
+---
+
+<svg
+  class:list={['diagram', `diagram--${variant}`]}
+  viewBox={`0 0 ${spec.w} ${spec.h}`}
+  role="img"
+  aria-labelledby={titleId}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id={titleId}>{alt}</title>
+  <defs>
+    <marker id={`${uid}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </marker>
+    <marker id={`${uid}-arrow-mine`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </marker>
+  </defs>
+
+  {
+    spec.groups?.map((g) => (
+      <g class="d-group">
+        <rect x={g.x} y={g.y} width={g.w} height={g.h} rx="10" />
+        <text x={g.x + 14} y={g.y + f + 6} font-size={f * 0.8}>
+          {tr(g.label)?.toUpperCase()}
+        </text>
+      </g>
+    ))
+  }
+
+  {
+    edges.map((e) => {
+      const m = e.mine ? `${uid}-arrow-mine` : `${uid}-arrow`;
+      return (
+        <g class:list={['d-edge', { mine: e.mine }]}>
+          <path d={e.d} marker-end={`url(#${m})`} marker-start={e.both ? `url(#${m})` : undefined} />
+          {e.text &&
+            (e.horizontal ? (
+              <>
+                <rect
+                  class="d-edge-bg"
+                  x={e.mid.x - (e.text.length * charW * 0.8) / 2 - 6}
+                  y={e.mid.y - f * 1.55}
+                  width={e.text.length * charW * 0.8 + 12}
+                  height={f * 1.2}
+                  rx="3"
+                />
+                <text x={e.mid.x} y={e.mid.y - f * 0.65} text-anchor="middle" font-size={f * 0.8}>
+                  {e.text}
+                </text>
+              </>
+            ) : (
+              <text x={e.mid.x + 10} y={e.mid.y + f * 0.3} font-size={f * 0.8}>
+                {e.text}
+              </text>
+            ))}
+        </g>
+      );
+    })
+  }
+
+  {
+    spec.nodes.map((n) => {
+      const sub = tr(n.sub);
+      const cx = n.x + n.w / 2;
+      const cy = n.y + n.h / 2;
+      return (
+        <g class:list={['d-node', { mine: n.mine === true, partial: n.mine === 'partial', actor: n.actor }]}>
+          <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={n.actor ? n.h / 2 : 6} />
+          <text class="d-label" x={cx} y={sub ? cy - f * 0.15 : cy + f * 0.35} text-anchor="middle" font-size={f}>
+            {tr(n.label)}
+          </text>
+          {sub && (
+            <text class="d-sub" x={cx} y={cy + f * 1.05} text-anchor="middle" font-size={f * 0.8}>
+              {sub}
+            </text>
+          )}
+        </g>
+      );
+    })
+  }
+</svg>
+
+<style>
+  .diagram {
+    width: 100%;
+    height: auto;
+    font-family: var(--font-mono);
+  }
+
+  .d-group rect {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+  }
+
+  .d-group text {
+    fill: var(--muted);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .d-edge path {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.25;
+  }
+
+  .d-edge.mine path {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .d-edge text {
+    fill: var(--muted);
+  }
+
+  .d-edge-bg {
+    fill: var(--surface);
+  }
+
+  .d-node rect {
+    fill: var(--subtle);
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+
+  .d-node.actor rect {
+    fill: var(--surface);
+  }
+
+  .d-node.mine rect,
+  .d-node.partial rect {
+    stroke: var(--accent);
+    stroke-width: 2;
+    fill: var(--accent-soft);
+  }
+
+  .d-node.partial rect {
+    stroke-dasharray: 6 4;
+    fill: var(--subtle);
+  }
+
+  .d-label {
+    fill: var(--text);
+    font-weight: 500;
+  }
+
+  .d-sub {
+    fill: var(--muted);
+  }
+</style>

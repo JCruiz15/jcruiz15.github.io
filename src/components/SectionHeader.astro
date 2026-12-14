@@ -1,0 +1,34 @@
+---
+interface Props {
+  num: string;
+  label: string;
+  title: string;
+  id: string;
+}
+const { num, label, title, id } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="section-head__inner">
+    <p class="label"><span class="num">{num}</span> · {label}</p>
+    <h2 id={id}>{title}</h2>
+  </div>
+</div>
+
+<style>
+  .section-head__inner {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .num {
+    color: var(--accent);
+  }
+
+  @media (min-width: 1024px) {
+    .section-head__inner {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-6));
+    }
+  }
+</style>

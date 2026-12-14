@@ -1,0 +1,105 @@
+/* Design tokens — "Paper" (light, default) and "Slate" (dark). */
+
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --surface: #fcfbf8;
+  --subtle: #ece8e0;
+  --border: #dcd6cb;
+  --text: #1e2227;
+  --muted: #5a616b;
+  --accent: #994b29;
+  --accent-hover: #8a4325;
+  --accent-soft: #f2e6dc;
+  --secondary: #3f5e78;
+  --border-strong: color-mix(in srgb, var(--text) 30%, transparent);
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-display: clamp(2.75rem, 2rem + 4vw, 4.75rem);
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
+  --fs-h3: 1.25rem;
+  --fs-lead: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+  --fs-meta: 0.8125rem;
+
+  /* Space (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 16px;
+  --margin: 20px;
+  --header-h: 72px;
+  --section-pad: var(--s-8);
+  --measure: 68ch;
+
+  /* Shape */
+  --r-card: 8px;
+  --r-img: 6px;
+  --r-btn: 6px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1c2026;
+  --surface: #242930;
+  --subtle: #2c323a;
+  --border: #3a414a;
+  --text: #ece8e1;
+  --muted: #a6adb6;
+  --accent: #de9168;
+  --accent-hover: #e6a27e;
+  --accent-soft: #3a2c25;
+  --secondary: #93aec6;
+}
+
+/* No-JS fallback: follow the system setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #1c2026;
+    --surface: #242930;
+    --subtle: #2c323a;
+    --border: #3a414a;
+    --text: #ece8e1;
+    --muted: #a6adb6;
+    --accent: #de9168;
+    --accent-hover: #e6a27e;
+    --accent-soft: #3a2c25;
+    --secondary: #93aec6;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 24px;
+    --margin: 32px;
+    --section-pad: var(--s-9);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-pad: var(--s-10);
+  }
+}

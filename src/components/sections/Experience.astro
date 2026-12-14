@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeader from '../SectionHeader.astro';
+import TimelineItem from '../TimelineItem.astro';
+import ProjectCard from '../ProjectCard.astro';
+import Diagram from '../Diagram.astro';
+import { t, projectPath, type Lang } from '../../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = t(lang);
+
+const roles = (await getCollection('experience', (e) => e.id.startsWith(`${lang}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const projects = await getCollection('projects', (e) => e.id.startsWith(`${lang}/`));
+const byKey = new Map(projects.map((p) => [p.data.key, p]));
+---
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="container section-grid">
+    <SectionHeader num="03" label={d.experience.label} title={d.experience.title} id="experience-title" />
+    <div class="section-body">
+      <ol class="timeline" role="list">
+        {
+          roles.map((r) => (
+            <TimelineItem
+              period={r.data.period}
+              company={r.data.company}
+              companyNote={r.data.companyNote}
+              location={r.data.location}
+              current={r.data.current}
+              currentLabel={d.experience.current}
+            >
+              <div class="role" data-reveal>
+                <h3 class="h3">{r.data.role}</h3>
+                <p class="role__summary">{r.data.summary}</p>
+                <ul class="role__projects" role="list" aria-label={`${d.experience.projectsIn} · ${r.data.company}`}>
+                  {r.data.projects.map((key) => {
+                    const p = byKey.get(key);
+                    if (!p) return null;
+                    return (
+                      <li>
+                        <ProjectCard
+                          href={projectPath(lang, p.data.urlSlug)}
+                          title={p.data.title}
+                          summary={p.data.summary}
+                          tags={p.data.tags}
+                          cta={d.case.caseStudy}
+                          headingLevel="h4"
+                          compact
+                        >
+                          {p.data.diagram && (
+                            <Diagram
+                              slot="visual"
+                              name={p.data.diagram}
+                              variant="card"
+                              lang={lang}
+                              alt={p.data.diagramAlt ?? p.data.title}
+                              uid={`card-${p.data.key}`}
+                            />
+                          )}
+                        </ProjectCard>
+                      </li>
+                    );
+                  })}
+                  {r.data.extra && (
+                    <li class="role__extra">
+                      <p class="label">{d.experience.talks}</p>
+                      <p class="small">{r.data.extra}</p>
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </TimelineItem>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .role {
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .role__summary {
+    max-width: var(--measure);
+    color: var(--muted);
+  }
+
+  .role__projects {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+  }
+
+  @media (min-width: 640px) {
+    .role__projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .role__projects > li {
+    display: flex;
+  }
+
+  .role__projects > li > :global(*) {
+    flex: 1;
+  }
+
+  .role__projects > li.role__extra > :global(*) {
+    flex: none;
+  }
+
+  .role__extra {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--s-3);
+    padding: var(--s-5);
+    border: 1px dashed var(--border);
+    border-radius: var(--r-card);
+  }
+</style>

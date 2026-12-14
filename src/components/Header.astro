@@ -1,0 +1,320 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import LangSwitch from './LangSwitch.astro';
+import { t, homePath, type Lang } from '../i18n';
+import { SITE } from '../site';
+
+interface Props {
+  lang: Lang;
+  altPath: string;
+  isHome?: boolean;
+}
+const { lang, altPath, isHome = false } = Astro.props;
+const d = t(lang);
+const home = homePath(lang);
+const base = isHome ? '' : home;
+const links = [
+  { id: 'about', label: d.nav.about },
+  { id: 'experience', label: d.nav.experience },
+  { id: 'projects', label: d.nav.projects },
+  { id: 'education', label: d.nav.education },
+  { id: 'contact', label: d.nav.contact },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="wordmark" href={home} aria-label={d.a11y.home}>
+      <span class="wordmark__full">{SITE.name}<span class="dot">.</span></span>
+      <span class="wordmark__short" aria-hidden="true">{SITE.shortName}<span class="dot">.</span></span>
+    </a>
+
+    <nav class="nav" aria-label={d.a11y.mainNav}>
+      <ul role="list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={`${base}#${l.id}`} data-nav={l.id}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="tools">
+      <LangSwitch lang={lang} altPath={altPath} />
+      <ThemeToggle lang={lang} />
+      <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu-sheet">
+        {d.nav.menu}
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="sheet" id="menu-sheet" aria-label={d.a11y.mainNav}>
+  <div class="container sheet__top">
+    <span class="wordmark" aria-hidden="true">{SITE.shortName}<span class="dot">.</span></span>
+    <button class="menu-btn" type="button" data-menu-close aria-label={d.a11y.closeMenu}>{d.nav.close}</button>
+  </div>
+  <nav class="container sheet__nav" aria-label={d.a11y.mainNav}>
+    <ul role="list">
+      {
+        links.map((l, i) => (
+          <li>
+            <a href={`${base}#${l.id}`} data-sheet-link>
+              <span class="label">0{i + 1}</span>
+              <span class="h2">{l.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="container sheet__foot">
+    <LangSwitch lang={lang} altPath={altPath} />
+  </div>
+</dialog>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const sheet = document.getElementById('menu-sheet') as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  openBtn?.addEventListener('click', () => {
+    sheet?.showModal();
+    openBtn.setAttribute('aria-expanded', 'true');
+  });
+  sheet?.addEventListener('close', () => openBtn?.setAttribute('aria-expanded', 'false'));
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => sheet?.close());
+  document.querySelectorAll('[data-sheet-link]').forEach((a) => a.addEventListener('click', () => sheet?.close()));
+
+  // Active section in nav (home only)
+  const navLinks = new Map<string, HTMLAnchorElement>();
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => navLinks.set(a.dataset.nav!, a));
+  const sections = [...navLinks.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+  if (sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          navLinks.forEach((a) => a.removeAttribute('aria-current'));
+          navLinks.get(e.target.id)?.setAttribute('aria-current', 'location');
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 200ms var(--ease),
+      border-color 200ms var(--ease);
+  }
+
+  .site-header[data-scrolled] {
+    background: var(--surface);
+    border-bottom-color: var(--border);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+    font-weight: 500;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .dot {
+    color: var(--accent);
+  }
+
+  .wordmark__short {
+    display: none;
+  }
+
+  .nav {
+    margin-left: auto;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: var(--s-1);
+  }
+
+  .nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text);
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: var(--s-3);
+    right: var(--s-3);
+    bottom: 8px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-fast) var(--ease);
+  }
+
+  .nav a:hover::after {
+    transform: scaleX(0.4);
+  }
+
+  .nav a[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .menu-btn {
+    display: none;
+    min-height: 44px;
+    padding-inline: var(--s-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-btn);
+    font-size: var(--fs-small);
+    font-weight: 500;
+  }
+
+  @media (max-width: 959px) {
+    .nav {
+      display: none;
+    }
+
+    .tools {
+      margin-left: auto;
+    }
+
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .wordmark__full {
+      display: none;
+    }
+
+    .wordmark__short {
+      display: inline;
+    }
+
+    .tools :global(.lang) {
+      display: none;
+    }
+  }
+
+  /* Sheet */
+  .sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheet::backdrop {
+    background: var(--bg);
+  }
+
+  .sheet__top {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet__top .menu-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .sheet__nav {
+    padding-block: var(--s-6);
+  }
+
+  .sheet__nav ul {
+    display: grid;
+    gap: var(--s-2);
+  }
+
+  .sheet__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: var(--s-2);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sheet__foot {
+    margin-top: auto;
+    padding-block: var(--s-6);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet[open] {
+      animation: sheet-in 300ms var(--ease);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
